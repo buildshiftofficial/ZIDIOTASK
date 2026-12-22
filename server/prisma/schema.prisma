@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id       String    @id @default(cuid())
+  name     String
+  email    String    @unique
+  password String
+  projects Project[]
+  tasks    Task[]
+}
+model Project {
+  id          String @id
+  name        String
+  description String @default("")
+  deadline    String @default("")
+  userId      String
+  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+model Task {
+  id          String @id
+  title       String
+  description String @default("")
+  status      String
+  priority    String
+  due         String @default("")
+  assignee    String @default("")
+  projectId   String @default("")
+  userId      String
+  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
